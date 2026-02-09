@@ -5,7 +5,7 @@ import api from '../services/api';
 import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM, ROUTE_COLORS } from '../utils/constants';
 import './NetworkGraph.css';
 
-function NetworkGraph({ highlightedRoute = null }) {
+function NetworkGraph({ highlightedRoute = null, selectedMode = 'all' }) {
     const [network, setNetwork] = useState({ nodes: [], edges: [] });
     const [routes, setRoutes] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -28,6 +28,18 @@ function NetworkGraph({ highlightedRoute = null }) {
             setLoading(false);
         }
     };
+
+    const getFilteredRoutes = () => {
+        if (selectedMode === 'all') return routes;
+        return routes.filter(r => r.mode === selectedMode);
+    };
+
+    const getFilteredNodes = () => {
+        if (selectedMode === 'all') return network.nodes;
+        return network.nodes.filter(n => n.station_type === selectedMode || n.station_type === 'multi');
+    };
+
+    // ... helper functions (getNodeColor, getDelayColor, createStationIcon) ...
 
     const getNodeColor = (node) => {
         switch (node.station_type) {
@@ -66,8 +78,9 @@ function NetworkGraph({ highlightedRoute = null }) {
 
     const getRoutePolylines = () => {
         const polylines = [];
+        const displayRoutes = getFilteredRoutes();
 
-        routes.forEach(route => {
+        displayRoutes.forEach(route => {
             const coordinates = [];
 
             route.stations.forEach(stationName => {
@@ -82,12 +95,22 @@ function NetworkGraph({ highlightedRoute = null }) {
                 const routeEdges = network.edges.filter(e => e.route_id === route.id);
                 const maxDelay = Math.max(0, ...routeEdges.map(e => e.current_delay));
 
+                const isHighlighted = highlightedRoute === route.id;
+                const isAnyHighlighted = highlightedRoute !== null && highlightedRoute !== '';
+
+                // Dim other routes if one is highlighted
+                const opacity = isAnyHighlighted && !isHighlighted ? 0.2 : 0.8;
+                const weight = isHighlighted ? 6 : 4;
+                const color = ROUTE_COLORS[route.id] || route.color;
+
                 polylines.push({
                     id: route.id,
                     positions: coordinates,
-                    color: highlightedRoute === route.id ? '#FFFFFF' : ROUTE_COLORS[route.id] || route.color,
-                    weight: highlightedRoute === route.id ? 5 : 3,
-                    delay: maxDelay
+                    color: color,
+                    weight: weight,
+                    opacity: opacity,
+                    delay: maxDelay,
+                    zIndex: isHighlighted ? 1000 : 1 // Bring highlighted to front
                 });
             }
         });
@@ -112,6 +135,7 @@ function NetworkGraph({ highlightedRoute = null }) {
                 style={{ height: '100%', width: '100%' }}
                 zoomControl={true}
             >
+                {/* ... TileLayer ... */}
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                     url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
@@ -122,9 +146,12 @@ function NetworkGraph({ highlightedRoute = null }) {
                     <Polyline
                         key={polyline.id}
                         positions={polyline.positions}
-                        color={polyline.color}
-                        weight={polyline.weight}
-                        opacity={0.8}
+                        pathOptions={{
+                            color: polyline.color,
+                            weight: polyline.weight,
+                            opacity: polyline.opacity,
+                            zIndexOffset: polyline.zIndex
+                        }}
                     >
                         <Popup>
                             <strong>{polyline.id}</strong>
@@ -138,7 +165,7 @@ function NetworkGraph({ highlightedRoute = null }) {
                 ))}
 
                 {/* Station Markers */}
-                {network.nodes.map(node => (
+                {getFilteredNodes().map(node => (
                     <Marker
                         key={node.id}
                         position={[node.latitude, node.longitude]}
@@ -186,7 +213,7 @@ function NetworkGraph({ highlightedRoute = null }) {
 
             <div className="map-legend">
                 <div className="legend-title">Transit Lines</div>
-                {routes.slice(0, 6).map(route => (
+                {getFilteredRoutes().slice(0, 6).map(route => (
                     <div key={route.id} className="legend-item">
                         <div
                             className="legend-color"

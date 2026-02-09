@@ -18,6 +18,10 @@
 .planner-form {
     position: sticky;
     top: 24px;
+    max-height: calc(100vh - 48px);
+    /* Prevent cutoff on small screens */
+    overflow-y: auto;
+    /* Scroll internally if too tall */
 }
 
 .form-header {

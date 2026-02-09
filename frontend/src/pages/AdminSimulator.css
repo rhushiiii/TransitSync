@@ -74,6 +74,8 @@
     gap: 8px;
     max-height: 400px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Prevent parent scroll chaining */
 }
 
 .empty-feed {

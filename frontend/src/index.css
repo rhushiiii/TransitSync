@@ -5,7 +5,7 @@
   --primary: #3B82F6;
   --primary-dark: #2563EB;
   --primary-light: #60A5FA;
-  
+
   /* Transport Mode Colors */
   --metro-blue: #3B82F6;
   --metro-red: #EF4444;
@@ -13,35 +13,35 @@
   --bus-orange: #F59E0B;
   --lastmile-pink: #EC4899;
   --lastmile-teal: #14B8A6;
-  
+
   /* Status Colors */
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #EF4444;
   --info: #3B82F6;
-  
+
   /* Backgrounds */
   --bg-primary: #0F172A;
   --bg-secondary: #1E293B;
   --bg-card: #1E293B;
   --bg-hover: #334155;
   --bg-glass: rgba(30, 41, 59, 0.8);
-  
+
   /* Text */
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
-  
+
   /* Borders */
   --border-color: #334155;
   --border-light: rgba(255, 255, 255, 0.1);
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
-  
+
   /* Spacing */
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -55,12 +55,15 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll */
 }
 
 #root {
@@ -73,6 +76,8 @@ html, body {
 .app-container {
   display: flex;
   min-height: 100vh;
+  position: relative;
+  /* Ensure stacking context */
 }
 
 .main-content {
@@ -264,8 +269,15 @@ html, body {
 
 /* Animations */
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 @keyframes slideIn {
@@ -273,6 +285,7 @@ html, body {
     transform: translateX(-20px);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -280,8 +293,13 @@ html, body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .animate-pulse {
@@ -350,9 +368,17 @@ html, body {
   justify-content: center;
 }
 
-.timeline-dot.metro { border-color: var(--metro-blue); }
-.timeline-dot.bus { border-color: var(--bus-green); }
-.timeline-dot.lastmile { border-color: var(--lastmile-pink); }
+.timeline-dot.metro {
+  border-color: var(--metro-blue);
+}
+
+.timeline-dot.bus {
+  border-color: var(--bus-green);
+}
+
+.timeline-dot.lastmile {
+  border-color: var(--lastmile-pink);
+}
 
 /* Map Styles */
 .map-container {
@@ -413,13 +439,18 @@ html, body {
 }
 
 @media (max-width: 1024px) {
-  .grid-3, .grid-4 {
+
+  .grid-3,
+  .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .grid-2, .grid-3, .grid-4 {
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
     grid-template-columns: 1fr;
   }
 }
@@ -470,8 +501,13 @@ html, body {
   gap: 4px;
 }
 
-.stat-change.positive { color: var(--success); }
-.stat-change.negative { color: var(--danger); }
+.stat-change.positive {
+  color: var(--success);
+}
+
+.stat-change.negative {
+  color: var(--danger);
+}
 
 /* Connection Status */
 .connection-status {

@@ -49,6 +49,12 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow-y: auto;
+    /* Allow scrolling if items overflow */
+    min-height: 0;
+    /* Required for flex scrolling */
+    overscroll-behavior: contain;
+    /* Prevent parent scroll chaining */
 }
 
 .nav-item {

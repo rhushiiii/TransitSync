@@ -69,7 +69,10 @@ function NetworkMap() {
             </div>
 
             <div className="map-wrapper">
-                <NetworkGraph highlightedRoute={highlightedRoute} />
+                <NetworkGraph
+                    highlightedRoute={highlightedRoute}
+                    selectedMode={selectedMode}
+                />
             </div>
 
             <div className="map-stats">
