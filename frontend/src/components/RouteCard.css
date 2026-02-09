@@ -1,0 +1,171 @@
+.route-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    position: relative;
+    animation: slideIn 0.3s ease-out;
+}
+
+.route-card.metro {
+    border-left: 4px solid var(--metro-blue);
+}
+
+.route-card.bus {
+    border-left: 4px solid var(--bus-green);
+}
+
+.route-card.lastmile {
+    border-left: 4px solid var(--lastmile-pink);
+}
+
+.route-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mode-indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.route-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.route-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.route-mode {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.delay-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.delay-badge.on-time {
+    display: none;
+}
+
+.delay-badge.minor-delay {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning);
+}
+
+.delay-badge.moderate-delay {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+}
+
+.delay-badge.severe-delay {
+    background: rgba(220, 38, 38, 0.3);
+    color: #FCA5A5;
+}
+
+.route-card-body {
+    padding: 12px 0;
+}
+
+.station-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.station-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    min-width: 70px;
+}
+
+.station-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.route-line {
+    margin-left: 32px;
+    padding-left: 16px;
+    border-left: 2px dashed var(--border-color);
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.route-duration {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-primary);
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.route-card-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 12px;
+}
+
+.capacity-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.capacity-bar {
+    flex: 1;
+    max-width: 100px;
+    height: 6px;
+    background: var(--bg-primary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.capacity-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.transfer-indicator {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-secondary);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    z-index: 5;
+}
